@@ -1,0 +1,213 @@
+{
+  "entities": {
+    "PlantConfig": {
+      "title": "PlantConfig",
+      "description": "Global operational settings for Amrit Kailash packaged water plant.",
+      "type": "object",
+      "properties": {
+        "plantName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "ownerName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "siteControllerName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "whatsappNumber": { "type": "string", "minLength": 10, "maxLength": 16, "pattern": "^[0-9+\\-\\s]{10,16}$" },
+        "contactPhone": { "type": "string", "minLength": 10, "maxLength": 16, "pattern": "^[0-9+\\-\\s]{10,16}$" },
+        "deliveryRadius": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "operatingHours": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "plantAddress": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "experienceYears": { "type": "number" },
+        "isAcceptingOrders": { "type": "boolean" },
+        "pauseReason": { "type": "string", "maxLength": 180 },
+        "announcementBanner": { "type": "string", "maxLength": 180 },
+        "freeDeliveryThreshold": { "type": "number" },
+        "deliveryCharge": { "type": "number" },
+        "serviceableAreas": { "type": "array", "description": "Up to 25 local delivery zones within 5-10 km." },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "plantName",
+        "ownerName",
+        "siteControllerName",
+        "whatsappNumber",
+        "contactPhone",
+        "deliveryRadius",
+        "operatingHours",
+        "plantAddress",
+        "experienceYears",
+        "isAcceptingOrders",
+        "pauseReason",
+        "announcementBanner",
+        "freeDeliveryThreshold",
+        "deliveryCharge",
+        "serviceableAreas",
+        "updatedAt"
+      ]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Packaged water SKU offered by Amrit Kailash.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 2, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "category": { "type": "string", "enum": ["pouches", "bottles", "jars", "custom"] },
+        "unitLabel": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "unitPrice": { "type": "number" },
+        "minQty": { "type": "number" },
+        "description": { "type": "string", "minLength": 4, "maxLength": 260 },
+        "imagePath": { "type": "string", "maxLength": 260 },
+        "available": { "type": "boolean" },
+        "supportsCustomLabel": { "type": "boolean" },
+        "sortOrder": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "name",
+        "category",
+        "unitLabel",
+        "unitPrice",
+        "minQty",
+        "description",
+        "imagePath",
+        "available",
+        "supportsCustomLabel",
+        "sortOrder",
+        "updatedAt"
+      ]
+    },
+    "Offer": {
+      "title": "Offer",
+      "description": "Promotional discount or bulk supply offer controlled by admin.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 2, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "description": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "discountType": { "type": "string", "enum": ["percent", "flat"] },
+        "discountValue": { "type": "number" },
+        "minOrderAmount": { "type": "number" },
+        "minQuantity": { "type": "number" },
+        "applicableProductId": { "type": "string", "minLength": 2, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "title",
+        "description",
+        "discountType",
+        "discountValue",
+        "minOrderAmount",
+        "minQuantity",
+        "applicableProductId",
+        "active",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private customer account profile containing shop details and delivery address.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 2, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 160 },
+        "displayName": { "type": "string", "maxLength": 100 },
+        "shopName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "mobile": { "type": "string", "minLength": 10, "maxLength": 16, "pattern": "^[0-9+\\-\\s]{10,16}$" },
+        "deliveryLocation": { "type": "string", "minLength": 4, "maxLength": 240 },
+        "areaZone": { "type": "string", "maxLength": 80 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid",
+        "email",
+        "displayName",
+        "shopName",
+        "mobile",
+        "deliveryLocation",
+        "areaZone",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer supply order with payment status and live pending balance.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 2, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "orderCode": { "type": "string", "minLength": 4, "maxLength": 32, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerId": { "type": "string", "minLength": 2, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerEmail": { "type": "string", "maxLength": 160 },
+        "shopName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "mobile": { "type": "string", "minLength": 10, "maxLength": 16, "pattern": "^[0-9+\\-\\s]{10,16}$" },
+        "deliveryLocation": { "type": "string", "minLength": 4, "maxLength": 240 },
+        "areaZone": { "type": "string", "maxLength": 80 },
+        "items": { "type": "array", "description": "1 to 10 line items for the order." },
+        "subtotal": { "type": "number" },
+        "discountAmount": { "type": "number" },
+        "appliedOfferTitle": { "type": "string", "maxLength": 100 },
+        "deliveryFee": { "type": "number" },
+        "totalAmount": { "type": "number" },
+        "amountPaid": { "type": "number" },
+        "balanceDue": { "type": "number" },
+        "paymentMode": { "type": "string", "enum": ["cod_upi", "khata_pending"] },
+        "paymentStatus": { "type": "string", "enum": ["unpaid", "partial", "paid"] },
+        "orderStatus": { "type": "string", "enum": ["pending", "confirmed", "out_for_delivery", "delivered", "cancelled"] },
+        "notes": { "type": "string", "maxLength": 280 },
+        "adminNotes": { "type": "string", "maxLength": 280 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "orderCode",
+        "customerId",
+        "customerEmail",
+        "shopName",
+        "mobile",
+        "deliveryLocation",
+        "areaZone",
+        "items",
+        "subtotal",
+        "discountAmount",
+        "appliedOfferTitle",
+        "deliveryFee",
+        "totalAmount",
+        "amountPaid",
+        "balanceDue",
+        "paymentMode",
+        "paymentStatus",
+        "orderStatus",
+        "notes",
+        "adminNotes",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/plantConfig/{configId}": {
+      "schema": { "$ref": "#/entities/PlantConfig" },
+      "description": "Public plant operational config editable only by admin."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Public water catalog SKUs editable only by admin."
+    },
+    "/offers/{offerId}": {
+      "schema": { "$ref": "#/entities/Offer" },
+      "description": "Public promotional offers editable only by admin."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private customer profiles containing shop name, mobile, and delivery location."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Supply orders scoped to owning customer and admin."
+    }
+  }
+}

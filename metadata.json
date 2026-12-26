@@ -1,0 +1,6 @@
+{
+  "name": "Amrit Kailash",
+  "description": "Local packaged drinking water plant ordering, live billing ledger, WhatsApp booking, and admin management portal for Amrit Kailash.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

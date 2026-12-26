@@ -1,0 +1,112 @@
+import type { Offer, PlantConfig, Product } from '../types';
+
+export const ADMIN_EMAIL = 'sameerupadhyay0180@gmail.com';
+
+export const DEFAULT_PLANT_CONFIG: PlantConfig = {
+  plantName: 'Amrit Kailash',
+  ownerName: 'Anmol Bharadwaj',
+  siteControllerName: 'Sameer',
+  whatsappNumber: '919876543210',
+  contactPhone: '9876543210',
+  deliveryRadius: '5–10 km',
+  operatingHours: '6:00 AM – 9:00 PM Daily',
+  plantAddress: 'Amrit Kailash Packaged Water Plant, Main Industrial Road',
+  experienceYears: 20,
+  isAcceptingOrders: true,
+  pauseReason: '',
+  announcementBanner: 'Free local delivery within 5–10 km on orders above ₹1,000.',
+  freeDeliveryThreshold: 1000,
+  deliveryCharge: 40,
+  serviceableAreas: [
+    'Main Market & Bus Stand',
+    'Station Road & Civil Lines',
+    'Hospital Chowk',
+    'Industrial Area Phase 1',
+    'Old Town Bazaar',
+    'College Road & Hostel Belt',
+    'Highway Dhaba & Hotel Strip',
+    'Residential Sector 1–4',
+  ],
+};
+
+export const DEFAULT_PRODUCTS: Product[] = [
+  {
+    id: 'water-pouches',
+    name: 'Water Pouches',
+    category: 'pouches',
+    unitLabel: 'Crate of 25 pouches (250 ml)',
+    unitPrice: 45,
+    minQty: 1,
+    description: 'RO + UV purified heat-sealed drinking water pouches packed for events, retail counters, and daily shop supply.',
+    imagePath: '/src/assets/images/product_water_pouches_1798295085786.jpg',
+    available: true,
+    supportsCustomLabel: false,
+    sortOrder: 1,
+  },
+  {
+    id: 'bottles-1l',
+    name: 'Standard 1L Bottles',
+    category: 'bottles',
+    unitLabel: 'Case of 12 bottles (1 Litre)',
+    unitPrice: 130,
+    minQty: 1,
+    description: 'Sealed food-grade 1-litre mineral drinking water bottles suitable for grocery shops, offices, and transit stalls.',
+    imagePath: '/src/assets/images/product_1l_bottles_1798295084761.jpg',
+    available: true,
+    supportsCustomLabel: false,
+    sortOrder: 2,
+  },
+  {
+    id: 'jars-20l',
+    name: '20L Jars',
+    category: 'jars',
+    unitLabel: 'Refillable jar (20 Litres)',
+    unitPrice: 35,
+    minQty: 1,
+    description: 'Hygienically washed and sealed 20-litre dispenser jars for homes, clinics, offices, and restaurants.',
+    imagePath: '/src/assets/images/product_20l_jar_1798295086843.jpg',
+    available: true,
+    supportsCustomLabel: false,
+    sortOrder: 3,
+  },
+  {
+    id: 'custom-label-bottles',
+    name: 'Custom Hotel/Shop Label Bottles',
+    category: 'custom',
+    unitLabel: 'Case of 12 bottles (500 ml / 1 L)',
+    unitPrice: 165,
+    minQty: 5,
+    description: 'Custom-branded packaged water bottles printed with your hotel, restaurant, banquet, or shop name.',
+    imagePath: '/src/assets/images/product_custom_hotel_bottle_1798295083038.jpg',
+    available: true,
+    supportsCustomLabel: true,
+    sortOrder: 4,
+  },
+];
+
+export const DEFAULT_OFFERS: Offer[] = [
+  {
+    id: 'bulk-jar-saving',
+    title: 'Bulk 20L Jar Rate',
+    description: '₹5 off per jar order when booking 10 or more 20L jars.',
+    discountType: 'flat',
+    discountValue: 50,
+    minOrderAmount: 0,
+    minQuantity: 10,
+    applicableProductId: 'jars-20l',
+    active: true,
+  },
+  {
+    id: 'wholesale-case-offer',
+    title: 'Wholesale Supply Discount',
+    description: '5% off any order above ₹2,000 for regular shops and hotels.',
+    discountType: 'percent',
+    discountValue: 5,
+    minOrderAmount: 2000,
+    minQuantity: 1,
+    applicableProductId: 'all',
+    active: true,
+  },
+];
+
+export const HERO_IMAGE_PATH = '/src/assets/images/hero_amrit_kailash_1798295086000.jpg';
